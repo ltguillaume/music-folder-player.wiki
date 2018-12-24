@@ -1,5 +1,5 @@
 ## Quick test setup
-1. Download [xampp](https://www.apachefriends.org) (portable)
+1. Download and run [xampp](https://www.apachefriends.org) (portable)
 2. Put the `music*.*` files into the folder `xampp/htdocs`
 3. Create a folder `library` in `xampp/htdocs` with some music files, or a symlink called `library` to some folder with music files
 4. Go to `localhost/music.htm` in your browser 
