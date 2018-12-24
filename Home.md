@@ -2,7 +2,7 @@
 - In order to properly detect artist names, the preferred folder structure is  
 `Artist - (Year) Album/Track - Title.ext`  
 (i.e. filename should contain track title, direct parent folder should contain artist and album title, separator should be `-`)
-- Tip: on a computer used for a party, get [OpenKiosk](http://openkiosk.mozdevgroup.com) and disable `Set inactive terminal` for a kioask feeling and some additional security
+- Tip: on a computer used for a party, get [OpenKiosk](http://openkiosk.mozdevgroup.com) and disable `Set inactive terminal` for a kiosk feeling and some additional security for the lock mode
 
 ## Quick test setup (2 mins)
 1. Download and run [xampp](https://www.apachefriends.org) (portable)
