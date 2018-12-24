@@ -1,5 +1,5 @@
 ## Preparation
-- In order to properly detect artist name, the preferred folder structure is  
+- In order to properly detect artist names, the preferred folder structure is  
 `Artist - (Year) Album/Track - Title.ext`  
 (i.e. filename should contain track title, direct parent folder should contain artist and album title, separator should be `-`)
 
