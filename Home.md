@@ -1,9 +1,15 @@
-## Installation
-1. Put `music.*` into a folder on your web server
+## Quick test setup
+1. Download [xampp](https://www.apachefriends.org) (portable)
+2. Put the `music*.*` files into the folder `xampp/htdocs`
+3. Create a folder `library` in `xampp/htdocs` with some music files, or a symlink called `library` to some folder with music files
+4. Go to `localhost/music.htm` in your browser 
+
+## Installation on a server
+1. Put `music*.*` into a folder on your web server
 2. For online playlists, make sure the user (e.g. `http`) used by PHP has write permissions for the folder `music.pls` (or disable online playlists in `music.js`)
-3. For downloading folders, install zip on your server
-4. Edit `music.php` so that the variable `$root` corresponds with your music folder, relative to the folder with `music.*` (you could create a symbolic link here to a folder elsewhere).
-5. Edit the variables at the top of `music.js`
+3. For the feature to download complete folders, install zip on your server
+4. Edit `music.php` so that the variable `$root` corresponds with your music folder, relative to the folder with `music*.*` (or you could create a symbolic link called `library` to a folder elsewhere).
+5. Edit the variables at the top of `music.js` to your liking
 6. Optionally rename `music.htm` to `index.html`
 
 ## Proposed nginx configuration
