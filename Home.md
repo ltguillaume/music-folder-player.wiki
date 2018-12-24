@@ -4,7 +4,7 @@
 (i.e. filename should contain track title, direct parent folder should contain artist and album title, separator should be `-`)
 - Tip: on a computer used for a party, get [OpenKiosk](http://openkiosk.mozdevgroup.com) and disable `Set inactive terminal` for a kioask feeling and some additional security
 
-## Quick test setup
+## Quick test setup (2 mins)
 1. Download and run [xampp](https://www.apachefriends.org) (portable)
 2. Put the `music*.*` files into the folder `xampp/htdocs`
 3. Create a folder `library` in `xampp/htdocs` with some music files, or a symlink called `library` to some folder with music files
