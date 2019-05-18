@@ -14,7 +14,7 @@
 1. Put `music*.*` into a folder on your web server
 2. For online playlists, make sure the user (e.g. `http`) used by PHP has write permissions for the folder `music.pls` (or disable online playlists in `music.js`)
 3. For the feature to download entire folders, install zip on your server
-4. Edit `music.php` so that the variable `$root` corresponds with your music folder, relative to the folder with `music*.*` (or you could create a symbolic link called `library` to a folder elsewhere).
+4. Edit `music.php` so that the variable `$root` corresponds with your music folder, relative to the folder with `music*.*` or you could create a symbolic link called `library` to a folder elsewhere ([instructions for Windows](https://github.com/ltGuillaume/MusicFolderPlayer/issues/18#issuecomment-493678739)).
 5. Edit the variables at the top of `music.js` to your liking
 6. Optionally rename `music.htm` to `index.html`
 
