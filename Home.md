@@ -7,7 +7,7 @@
 ## Quick test setup (2 mins)
 1. Download and run [xampp](https://www.apachefriends.org) (portable)
 2. Put the `music*.*` files into the folder `xampp/htdocs`
-3. Create a folder `library` in `xampp/htdocs` with some music files, or a symlink called `library` to some folder with music files ([more info for Windows](https://github.com/ltGuillaume/MusicFolderPlayer/issues/18#issuecomment-493678739))
+3. Create a folder `library` in `xampp/htdocs` with some music files, or a symlink called `library` to some folder with music files ([instructions for Windows](https://github.com/ltGuillaume/MusicFolderPlayer/issues/18#issuecomment-493678739))
 4. Go to `localhost/music.htm` in your browser 
 
 ## Installation on a server
