@@ -16,4 +16,4 @@
 8. Choose your browser app
 9. Tap `Don't optimize`
 
-If this does not work, have a look at [Issue #19](https://github.com/ltGuillaume/MusicFolderPlayer/issues/19) and join the conversation.
+If this does not work, have a look at [Issue #19](/ltGuillaume/MusicFolderPlayer/issues/19) and join the conversation.
