@@ -14,11 +14,11 @@
 1. Put `music*.*` into a folder on your web server
 2. For online playlists, make sure the user (e.g. `http`) used by PHP has write permissions for the folder `music.pls` (or disable online playlists in `music.js`)
 3. For the feature to download entire folders, install zip on your server
-4. __v3__: Copy `music.ini.template` to `music.ini` and change the variable `root` to correspond with your music folder, relative to the folder with `music*.*`  
-__v2__: Edit `music.php` so that the variable `$root` corresponds with your music folder, relative to the folder with `music*.*`  
+4. __v3+__: Copy `music.ini.template` to `music.ini` and change the variable `root` to correspond with your music folder, relative to the folder with `music*.*`  
+__[v2](/ltGuillaume/MusicFolderPlayer/tree/2.5.6)__: Edit `music.php` so that the variable `$root` corresponds with your music folder, relative to the folder with `music*.*`  
 _Or you could create a symbolic link called `library` to a folder elsewhere ([instructions for Windows](/ltGuillaume/MusicFolderPlayer/issues/18#issuecomment-493678739))_.
-5. __v3__: Edit the variables in `music.ini` (copied from `music.ini.template`) to your liking  
-__v2__: Edit the variables at the top of `music.js` to your liking
+5. __v3+__: Edit the variables in `music.ini` (copied from `music.ini.template`) to your liking  
+__[v2](/ltGuillaume/MusicFolderPlayer/tree/2.5.6)__: Edit the variables at the top of `music.js` to your liking
 6. Optionally rename `music.htm` to `index.html`
 
 ## Proposed nginx configuration
@@ -34,28 +34,33 @@ http {
 	}
 
 	server {
-		listen 443 ssl;
+		listen 443 ssl http2;
 		server_name music.mydomain.com;
 
 		ssl_certificate /etc/letsencrypt/live/music.mydomain.com/fullchain.pem;
 		ssl_certificate_key /etc/letsencrypt/live/music.mydomain.com/privkey.pem;
 
-		location /.well-known/acme-challenge {	# If you use Let's Encrypt
+		root /srv/http/musicfolderplayer;
+
+		# If you use Let's Encrypt
+		location /.well-known/acme-challenge {
 			root /var/lib/letsencrypt;
 			default_type "text/plain";
 			try_files $uri =404;
 		}
 
 		location / {
-			root /srv/http/music;
-			fastcgi_param PHP_VALUE open_basedir="/srv/http/music/";
+			fastcgi_param PHP_VALUE open_basedir="/srv/http/musicfolderplayer/";
+			try_files $uri $uri/ =404;
 			index music.htm;
 			expires 14d;
 
 			location = /music.htm {
 				set $auth "Wanna play some music?";
-				if ($arg_play ~ library\/(?!\/|\.).+\/(?!\/|\.).+) {
-					set $auth off;	# Don't ask for password when opening shared link
+				# Change "library" into the value you set for root in music.ini
+				if ($arg_play ~ library\/(?!\/|\.).+\/(?!\/|\.).+|c:.+|pl:.+) {
+					# Don't ask for password when opening shared link
+					set $auth off;
 				}
 				auth_basic $auth;
 				auth_basic_user_file /srv/http/.music.pwd;
@@ -64,20 +69,19 @@ http {
 			location ~ \.php$ {
 				access_log off;
 				include fastcgi_params;
-				fastcgi_split_path_info ^(.+\.php)(/.+)$;
-				fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-				fastcgi_param PATH_INFO $fastcgi_path_info;
-				fastcgi_param HTTPS on;
-				fastcgi_param modHeadersAvailable true; #Avoid sending the security headers twice
 				fastcgi_pass unix:/run/php-fpm/php-fpm.sock;
-				try_files $uri =404;
+				fastcgi_param HTTPS on;
+				fastcgi_param PATH_INFO $fastcgi_path_info;
+				fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
 				fastcgi_read_timeout 180;
+				fastcgi_split_path_info ^(.+\.php)(/.+)$;
+				try_files $uri =404;
 			}
 		}
 
 		location ~* favicon.ico {
 			access_log off;
-			error_log off;
+			log_not_found off;
 		}
 
 		location ~* robots.txt {
