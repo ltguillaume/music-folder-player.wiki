@@ -39,11 +39,11 @@ V|Save playlist online
 X|Export playlist to file
 Z|Zoom cover image
 
-## On TVs
+## TV Remotes
 
 ‎ | ‎ | ‎ | ‎
 --|--|--|--
-1 = Toggle enqueue mode | 2 = Up | 3 = Zoom | PrgUp = Next
+1 = Toggle enqueue | 2 = Up | 3 = Zoom | PrgUp = Next
 4 = Left | 5 = Enter | 6 = Right |
-7 = Load online playlist | 8 = Down | 9 = Dim | PrgDown = Previous
+7 = Load playlist | 8 = Down | 9 = Dim | PrgDown = Previous
 ‎ | 0 = Play/Pause |  |
