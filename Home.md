@@ -5,15 +5,21 @@
 - Tip: on a computer used for a party, get [OpenKiosk](http://openkiosk.mozdevgroup.com) and disable `Set inactive terminal` for a kiosk feeling and some additional security for the lock mode
 
 ## Quick test setup (2 mins)
-1. Download and run [xampp](https://www.apachefriends.org) (portable)
-2. Put the `music*.*` files into the folder `xampp/htdocs`
-3. Create a folder `library` in `xampp/htdocs` with some music files, or a symlink called `library` to some folder with music files ([instructions for Windows](/ltGuillaume/MusicFolderPlayer/issues/18#issuecomment-493678739))
-4. Go to `localhost/music.htm` in your browser 
+### Laragon
+1. Download and run [Laragon](https://laragon.org/download/) (Portable)
+2. Put the `music*.*` files into the folder `laragon/www`
+3. Create a folder `library` in `laragon/htdocs(/subfolder)` with some music files, or a symlink called `library` to some folder with music files ([instructions for Windows](/ltGuillaume/MusicFolderPlayer/issues/18#issuecomment-493678739))
+4. Navigate to `localhost(/subfolder)/music.htm` in your browser 
+### XAMPP
+1. Download and run [xampp](https://www.apachefriends.org) (Portable)
+2. Put the `music*.*` files into the folder `xampp/htdocs` or a subfolder
+3. Create a folder `library` in `xampp/htdocs(/subfolder)` with some music files, or a symlink called `library` to some folder with music files ([instructions for Windows](/ltGuillaume/MusicFolderPlayer/issues/18#issuecomment-493678739))
+4. Navigate to `localhost(/subfolder)/music.htm` in your browser 
 
 ## Installation on a server
 1. Put `music*.*` into a folder on your web server
 2. For online playlists, make sure the user (e.g. `http`) used by PHP has write permissions for the folder `music.pls` (or disable online playlists in `music.js`)
-3. For the feature to download entire folders, install zip on your server
+3. For the feature to download entire folders, install the `zip` package on your server
 4. __v3+__: Copy `music.ini.template` to `music.ini` and change the variable `root` to correspond with your music folder, relative to the folder with `music*.*`  
 __[v2](/ltGuillaume/MusicFolderPlayer/tree/2.5.6)__: Edit `music.php` so that the variable `$root` corresponds with your music folder, relative to the folder with `music*.*`  
 _Or you could create a symbolic link called `library` to a folder elsewhere ([instructions for Windows](/ltGuillaume/MusicFolderPlayer/issues/18#issuecomment-493678739))_.
