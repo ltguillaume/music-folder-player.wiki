@@ -5,27 +5,28 @@
 - Tip: on a computer used for a party, get [OpenKiosk](http://openkiosk.mozdevgroup.com) and disable `Set inactive terminal` for a kiosk feeling and some additional security for the lock mode
 
 ## Quick test setup (2 mins)
-### Laragon
+_To be able to download folders as zip files, there's one requirement. In Windows, you'll need to put `7za.exe` from the [7-Zip Extra](https://7-zip.org/download.html) package in a folder that's in your Windows path (e.g. C:\Windows). In Linux, you'll have to install the `zip` package on your server._
+#### Laragon
 1. Download and run [Laragon](https://laragon.org/download/) (Portable)
 2. Put the `music*.*` files into the folder `laragon/www`
 3. Create a folder `library` in `laragon/htdocs(/subfolder)` with some music files, or a symlink called `library` to some folder with music files ([instructions for Windows](/ltGuillaume/MusicFolderPlayer/issues/18#issuecomment-493678739))
 4. Navigate to `localhost(/subfolder)/music.htm` in your browser 
-### XAMPP
+#### XAMPP
 1. Download and run [xampp](https://www.apachefriends.org) (Portable)
 2. Put the `music*.*` files into the folder `xampp/htdocs` or a subfolder
 3. Create a folder `library` in `xampp/htdocs(/subfolder)` with some music files, or a symlink called `library` to some folder with music files ([instructions for Windows](/ltGuillaume/MusicFolderPlayer/issues/18#issuecomment-493678739))
 4. Navigate to `localhost(/subfolder)/music.htm` in your browser 
 
 ## Installation on a server
+_To be able to download folders as zip files, there's one requirement. In Windows, you'll need to put `7za.exe` from the [7-Zip Extra](https://7-zip.org/download.html) package in a folder that's in your Windows path (e.g. C:\Windows). In Linux, you'll have to install the `zip` package on your server._
 1. Put `music*.*` into a folder on your web server
 2. For online playlists, make sure the user (e.g. `http`) used by PHP has write permissions for the folder `music.pls` (or disable online playlists in `music.js`)
-3. For the feature to download entire folders, install the `zip` package on your server
-4. __v3+__: Copy `music.ini.template` to `music.ini` and change the variable `root` to correspond with your music folder, relative to the folder with `music*.*`  
+3. __v3+__: Copy `music.ini.template` to `music.ini` and change the variable `root` to correspond with your music folder, relative to the folder with `music*.*`  
 __[v2](/ltGuillaume/MusicFolderPlayer/tree/2.5.6)__: Edit `music.php` so that the variable `$root` corresponds with your music folder, relative to the folder with `music*.*`  
 _Or you could create a symbolic link called `library` to a folder elsewhere ([instructions for Windows](/ltGuillaume/MusicFolderPlayer/issues/18#issuecomment-493678739))_.
-5. __v3+__: Edit the variables in `music.ini` (copied from `music.ini.template`) to your liking  
+4. __v3+__: Edit the variables in `music.ini` (copied from `music.ini.template`) to your liking  
 __[v2](/ltGuillaume/MusicFolderPlayer/tree/2.5.6)__: Edit the variables at the top of `music.js` to your liking
-6. Optionally rename `music.htm` to `index.html`
+5. Optionally rename `music.htm` to `index.html`
 
 ## Proposed nginx configuration
 The following configuration will _not_ ask for a password when you share a song/folder, assuming that the folder `library` is used for the music root (as set in `music.php` via `$root = 'library';`).
