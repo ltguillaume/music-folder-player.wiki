@@ -5,7 +5,7 @@
 - Tip: on a computer used for a party, get [OpenKiosk](http://openkiosk.mozdevgroup.com) and disable `Set inactive terminal` for a kiosk feeling and some additional security for the lock mode
 
 ## Quick test setup (2 mins)
-_To be able to download folders as zip files, there's one requirement. In Windows, you'll need to put `7za.exe` from the [7-Zip Extra](https://7-zip.org/download.html) package in a folder that's in your Windows path (e.g. C:\Windows). In Linux, you'll have to install the `zip` package on your server._
+_To be able to download folders as zip files, there's one requirement. In Windows, you'll need to put the location of [7-Zip](https://7-zip.org/download.html)'s `7z.exe` in the Windows path environment variable. In Linux, you'll have to install the `zip` package on your server._
 #### Laragon
 1. Download and run [Laragon](https://laragon.org/download/) (Portable)
 2. Put the `music*.*` files into the folder `laragon/www`
@@ -18,7 +18,7 @@ _To be able to download folders as zip files, there's one requirement. In Window
 4. Navigate to `localhost(/subfolder)/music.htm` in your browser 
 
 ## Installation on a server
-_To be able to download folders as zip files, there's one requirement. In Windows, you'll need to put `7za.exe` from the [7-Zip Extra](https://7-zip.org/download.html) package in a folder that's in your Windows path (e.g. C:\Windows). In Linux, you'll have to install the `zip` package on your server._
+_To be able to download folders as zip files, there's one requirement. In Windows, you'll need to put the location of [7-Zip](https://7-zip.org/download.html)'s `7z.exe` in the Windows path environment variable. In Linux, you'll have to install the `zip` package on your server._
 1. Put `music*.*` into a folder on your web server
 2. For online playlists, make sure the user (e.g. `http`) used by PHP has write permissions for the folder `music.pls` (or disable online playlists in `music.js`)
 3. __v3+__: Copy `music.ini.template` to `music.ini` and change the variable `root` to correspond with your music folder, relative to the folder with `music*.*`  
