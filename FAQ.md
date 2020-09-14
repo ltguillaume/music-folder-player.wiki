@@ -1,4 +1,14 @@
+## I want to use an equalizer
+There are some extensions available to apply effects to the audio output of your browser. Beware, I have not tried them yet. Therefore, I'll link to reviews of the extensions I know of:
+Extension | Platform | Homepage | Remarks | Review
+-- | -- | -- | -- | --
+Audio Equalizer | Cross-browser + mobile | [MyBrowserAddon](https://mybrowseraddon.com/audio-equalizer.html) | May break video playback | [gHacks](https://www.ghacks.net/2020/09/14/add-an-audio-equalizer-to-firefox-chrome-and-other-browsers/)
+Audio Channel | Chromium-based | [Chrome Web Store](https://chrome.google.com/webstore/detail/audio-channel/hafdgamhnmiioimpcdhhbhgcjndgmphd) | Also sports an audio limiter/compressor | [gHacks](https://www.ghacks.net/2017/10/22/audio-channel-audio-equalizer-for-chrome/)
+
 ## My Android browser app stops playback after a while. What should I do?
+#### Use Firefox instead of Chrome/Bromite
+Firefox has proven to be much more reliable when it comes to continuous playback in the background/when the screen is off. Try using it instead of a Chromium-based browser.
+
 #### Try to turn on **background data** for your browser app
 1. Open your device's `Settings`
 2. Tap `Apps & notifications`
