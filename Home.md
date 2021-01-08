@@ -1,3 +1,6 @@
+## Requirements
+- PHP (tested on PHP v5.4+ and 7.*)
+
 ## Preparation
 - In order to properly detect artist names, the preferred folder structure is  
 `Artist - (Year) Album/Track - Title.ext`  
