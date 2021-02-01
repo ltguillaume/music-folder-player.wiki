@@ -46,6 +46,7 @@ End | Jump to bottom of library
 T | (Un)fold library tree
 ‎ | ‎
 B | Dim screen for background playback
+Shift + C | Change theme
 
 ## TV Remotes
 
