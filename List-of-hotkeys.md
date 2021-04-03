@@ -38,6 +38,7 @@ C | Clear playlist
  ‎| ‎
 F | Focus library filter field
 Esc | Reset library filter
+F5 | Reload library
 ‎ | ‎
 Enter | Open folder or play/enqueue selected song
 Shift Enter|Add folder to playlist or play selected song next
