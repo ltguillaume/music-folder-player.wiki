@@ -63,35 +63,55 @@ http {
 			fastcgi_param PHP_VALUE open_basedir="/srv/http/musicfolderplayer/";
 			try_files $uri $uri/ =404;
 			index music.htm;
-			expires 14d;
+			expires 30d;
 
-			location = /music.htm {
-				set $auth "Wanna play some music?";
-				# Change "library" into the value you set for root in music.ini
-				if ($arg_play ~ library\/(?!\/|\.).+\/(?!\/|\.).+|c:.+|pl:.+) {
-					# Don't ask for password when opening shared link
-					set $auth off;
+			add_header Strict-Transport-Security "max-age=15768000; includeSubDomains";
+			add_header X-Content-Type-Options nosniff;
+			add_header X-Frame-Options "SAMEORIGIN";
+			add_header X-XSS-Protection "1; mode=block";
+			add_header X-Robots-Tag none;
+			add_header Referrer-Policy "no-referrer" always;
+
+			auth_basic_user_file /srv/http/.music.pwd;
+
+			location ~ /music.*\.(?:css|htm|js|php|svg)$ {
+				# Prevent caching
+				etag off;
+				expires -1;
+
+				location ~ /music\.htm$ {
+					set $auth "Wanna play some music?";
+					if ($arg_play ~ c:.+|pl:.+) {
+						set $auth off;
+					}
+					auth_basic $auth;
 				}
-				auth_basic $auth;
-				auth_basic_user_file /srv/http/.music.pwd;
-			}
 
-			location ~ \.php$ {
-				access_log off;
-				include fastcgi_params;
-				fastcgi_pass unix:/run/php-fpm/php-fpm.sock;
-				fastcgi_param HTTPS on;
-				fastcgi_param PATH_INFO $fastcgi_path_info;
-				fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-				fastcgi_read_timeout 180;
-				fastcgi_split_path_info ^(.+\.php)(/.+)$;
-				try_files $uri =404;
+				location ~ /music\.php$ {
+					access_log off;
+
+					set $auth "Wanna play some music?";
+					if ($args ~ ^pl.*) {
+						set $auth off;
+					}
+					auth_basic $auth;
+
+					fastcgi_read_timeout 180;
+					fastcgi_pass php-fpm;	# Unix domain sockets are faster than TCP sockets
+					fastcgi_split_path_info ^(.+?\.php)(\/.*|)$;
+					try_files $fastcgi_script_name =404;
+					include fastcgi_params;
+					fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+					fastcgi_param PATH_INFO $fastcgi_path_info;
+					fastcgi_param HTTPS on;
+					fastcgi_param modHeadersAvailable true;	#Avoid sending the security headers twice
+				}
 			}
 		}
 
 		location ~* favicon.ico {
 			access_log off;
-			log_not_found off;
+			error_log /dev/null;
 		}
 
 		location ~* robots.txt {
