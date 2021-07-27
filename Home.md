@@ -1,10 +1,9 @@
 ## Requirements
-- PHP (tested on PHP v5.4+ and 7.*)
+- PHP (tested on PHP v5.6, 7 and 8)
 
 ## Preparation
-- In order to properly detect artist names, the preferred folder structure is  
-`Artist - (Year) Album/Track - Title.ext`  
-(i.e. filename should contain track title, direct parent folder should contain artist and album title, separator should be `-`)
+- In order to properly detect artist names, you can specify the default folder structure for your songs in `music.ini` (check `pathexp` in `music.defaults.ini`). The preferred folder structure is `Artist - (Year) Album/Track - Title.ext`  
+(i.e. filename should contain track title, direct parent folder should contain artist and album title, separator should be `-`)  
 - Tip: on a computer used for a party, get [OpenKiosk](http://openkiosk.mozdevgroup.com) and disable `Set inactive terminal` for a kiosk feeling and some additional security for the lock mode
 
 ## Quick test setup (2 mins)
@@ -32,7 +31,7 @@ __[v2](/ltGuillaume/MusicFolderPlayer/tree/2.5.6)__: Edit the variables at the t
 5. Optionally rename `music.htm` to `index.html`
 
 ## Proposed nginx configuration
-The following configuration will _not_ ask for a password when you share a song/folder, assuming that the folder `library` is used for the music root (as set in `music.php` via `$root = 'library';`).
+The following configuration will _not_ ask for a password when you share a song/folder.  
 You'll need to create an [Apache htpasswd](http://www.htaccesstools.com/htpasswd-generator/) file (e.g. `/srv/http/.music.pwd`).
 ```
 http {
