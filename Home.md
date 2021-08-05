@@ -106,6 +106,11 @@ http {
 					fastcgi_param modHeadersAvailable true;	#Avoid sending the security headers twice
 				}
 			}
+
+			# Prevent serving configuration file
+			location /music.ini {
+				return 404;
+			}
 		}
 
 		location ~* favicon.ico {
