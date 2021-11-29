@@ -67,14 +67,14 @@ http {
 			index music.htm;
 			expires 30d;
 
+			auth_basic_user_file /srv/http/.music.pwd;
+
 			add_header Strict-Transport-Security "max-age=15768000; includeSubDomains";
 			add_header X-Content-Type-Options nosniff;
 			add_header X-Frame-Options "SAMEORIGIN";
 			add_header X-XSS-Protection "1; mode=block";
 			add_header X-Robots-Tag none;
 			add_header Referrer-Policy "no-referrer" always;
-
-			auth_basic_user_file /srv/http/.music.pwd;
 
 			location ~ /music.*\.(?:css|htm|js|php|svg)$ {
 				# Prevent caching
@@ -83,7 +83,7 @@ http {
 
 				location ~ /music\.htm$ {
 					set $auth "Wanna play some music?";
-					if ($arg_play ~ c:.+|pl:.+) {
+					if ($arg_play ~ ^(c:.+|pl:.+)) {
 						set $auth off;
 					}
 					auth_basic $auth;
@@ -93,13 +93,13 @@ http {
 					access_log off;
 
 					set $auth "Wanna play some music?";
-					if ($args ~ ^pl.*) {
+					if ($args ~ ^(dl|pl|play)) {
 						set $auth off;
 					}
 					auth_basic $auth;
 
 					fastcgi_read_timeout 180;
-					fastcgi_pass php-fpm;	# Unix domain sockets are faster than TCP sockets
+					fastcgi_pass php-fpm;	# Needs socket php-fpm to be set up
 					fastcgi_split_path_info ^(.+?\.php)(\/.*|)$;
 					try_files $fastcgi_script_name =404;
 					include fastcgi_params;
