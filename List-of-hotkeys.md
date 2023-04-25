@@ -1,5 +1,7 @@
 ## Keyboard
 
+**Most user interface elements show their hotkeys when you hover them with the mouse. In those tooltips `L:` and `R:` mean a left or right mouse click, respectively (for left-handed mouse settngs, this would be reversed).**
+
 Use the arrow keys to either navigate the library or to choose an option in an active menu (e.g. Load playlist).
 
 The media keys Stop, Play/Pause, Previous and Next should also work.
