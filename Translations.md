@@ -13,7 +13,7 @@ If you want to help translate this project into your language, you can do the fo
 - `\n ` is used for newlines, please do not change
 
 ## Why not use Codeberg's Weblate instance?
-I tried, and it's by far the worst experience I've ever had, as a translator and a developer:
+I tried, and it's by far the worst experience I've ever had with translation software, as a translator and a developer:
 1. Weblate simply ignores some INI entries for some unknown reason
 1. People start overwriting perfectly fine translations with random machine translations for no reason
 1. The order of the created INI files is all wrong and entries are missing
