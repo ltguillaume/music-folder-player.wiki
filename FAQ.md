@@ -2,6 +2,7 @@
 There are some extensions available to apply effects to the audio output of your browser. Beware, I have not tried them yet. Therefore, I'll link to reviews of the extensions I know of:
 Extension | Platform | Homepage | Remarks | Review
 -- | -- | -- | -- | --
+RootlessJamesDSP | Android | [Homepage](https://github.com/ThePBone/RootlessJamesDSP), [F-Droid](https://f-droid.org/en/packages/me.timschneeberger.rootlessjamesdsp/), [Google Play Store](https://play.google.com/store/apps/details?id=me.timschneeberger.rootlessjamesdsp) | Won't work when using Chrome
 Audio Equalizer | Cross-browser + mobile | [MyBrowserAddon](https://mybrowseraddon.com/audio-equalizer.html) | May break video playback | [gHacks](https://www.ghacks.net/2020/09/14/add-an-audio-equalizer-to-firefox-chrome-and-other-browsers/)
 Audio Channel | Chromium-based | [Chrome Web Store](https://chrome.google.com/webstore/detail/audio-channel/hafdgamhnmiioimpcdhhbhgcjndgmphd) | Also sports an audio limiter/compressor | [gHacks](https://www.ghacks.net/2017/10/22/audio-channel-audio-equalizer-for-chrome/)
 
@@ -26,4 +27,4 @@ Firefox has proven to be much more reliable when it comes to continuous playback
 8. Choose your browser app
 9. Tap `Don't optimize`
 
-If this does not work, have a look at [Issue #19](/ltGuillaume/MusicFolderPlayer/issues/19) and join the conversation.
+If this does not work, have a look at [Issue #19](../issues/19) and join the conversation.
