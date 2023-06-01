@@ -2,7 +2,7 @@
 There are some extensions available to apply effects to the audio output of your browser. Beware, I have not tried them yet. Therefore, I'll link to reviews of the extensions I know of:
 Extension | Platform | Homepage | Remarks | Review
 -- | -- | -- | -- | --
-udio Equalizer | Cross-browser + mobile | [MyBrowserAddon](https://mybrowseraddon.com/audio-equalizer.html) | May break video playback | [gHacks](https://www.ghacks.net/2020/09/14/add-an-audio-equalizer-to-firefox-chrome-and-other-browsers/)
+Audio Equalizer | Cross-browser + mobile | [MyBrowserAddon](https://mybrowseraddon.com/audio-equalizer.html) | May break video playback | [gHacks](https://www.ghacks.net/2020/09/14/add-an-audio-equalizer-to-firefox-chrome-and-other-browsers/)
 Audio Channel | Chromium-based | [Chrome Web Store](https://chrome.google.com/webstore/detail/audio-channel/hafdgamhnmiioimpcdhhbhgcjndgmphd) | Also sports an audio limiter/compressor | [gHacks](https://www.ghacks.net/2017/10/22/audio-channel-audio-equalizer-for-chrome/)
 RootlessJamesDSP | Android app | [Homepage](https://github.com/ThePBone/RootlessJamesDSP), [F-Droid](https://f-droid.org/en/packages/me.timschneeberger.rootlessjamesdsp/), [Google Play Store](https://play.google.com/store/apps/details?id=me.timschneeberger.rootlessjamesdsp) | Won't work when using Chrome/Chromium-based browsers
 
