@@ -35,7 +35,7 @@ Not sure about the effect of this one, to be honest, but it doesn't hurt to try.
 If this does not work, have a look at [Issue #19](../issues/19) and join the conversation.
 
 ## [iOS] I cannot use the volume control, crossfade doesn't work
-> On iOS devices, the audio level is always under the user’s physical control. The volume property is not settable in JavaScript. Reading the volume property always returns 1.
+> On iOS devices, the audio level is always under the user's physical control. The volume property is not settable in JavaScript. Reading the volume property always returns 1.
 
 https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/Using_HTML5_Audio_Video/Device-SpecificConsiderations/Device-SpecificConsiderations.html
 
