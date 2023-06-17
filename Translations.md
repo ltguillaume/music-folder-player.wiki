@@ -9,8 +9,8 @@ If you want to help translate this project into your language, you can do the fo
 - Double quotes `"` need to be escaped with a backslash: `\"`
 - `L: ` means _left mouse button_ (or _tap_ on touch devices), translate accordingly
 - `R: ` means _right mouse button_ (or _long-press_ on touch devices), translate accordingly
-- `(?)` at the end of strings are the hotkeys, please do not change them
-- `\n ` is used for newlines, please do not change
+ `\n ` is used for newlines, please do not change
+- ~~`(?)` at the end of strings are the hotkeys, please do not change them~~ Is now added programmatically
 
 ## Why not use Codeberg's Weblate instance?
 I tried, and it's by far the worst experience I've ever had with translation software, as a translator and a developer:
