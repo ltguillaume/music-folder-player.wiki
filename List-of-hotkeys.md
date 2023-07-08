@@ -13,7 +13,8 @@ Backspace | Stop playback (time to 0:00)
 Space | Play/pause
 [ | Previous song
 ] | Next song
-K | Skip currently playing artist from now on
+K | Skip currently playing artist (after playlist, when picking from library automatically)
+Shift K | Undo skipping currently playing artist
 \- | Jump back 5s
 = | Jump forward 5s
 Shift - | Volume down
@@ -50,6 +51,7 @@ T | (Un)fold library tree
 ‎ | ‎
 B | Dim screen for background playback
 Shift + T | Change theme
+Shift + C | Change focus color
 
 ## TV Remotes
 
