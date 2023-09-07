@@ -23,6 +23,7 @@ U | Show/hide volume slider
 M | (Un)mute
 ‎ | ‎
 E | Toggle "Enqueue songs on click"
+Q | Suggest a random song to enqueue
 R | Toggle "Randomize upcoming playlist items"
 O | Toggle "Crossfade between songs"
 P | Show/hide playlist options
