@@ -27,10 +27,10 @@ _To be able to download folders as zip files, there's one requirement. In Window
 1. Put `music*.*` into a folder on your web server
 2. For online playlists or a cached library, make sure the user (e.g. `http`) used by PHP has write permissions for the folder `music.pls` (or disable online playlists and cache (as is default) in `music.js`)
 3. __v3+__: If you want to change some of the default settings, either copy `music.defaults.ini` to `music.ini` and change the values, or set only the variables you'd like to change (recommended, but don't forget including the lines [server] and [client] and to correctly position the variables underneath them). You'll need to do this either way if you don't use the default folder `library` for the music files: the variable `root` (under `[server]` needs to correspond with your music folder, relative to the folder with `music*.*`.  
-__[v2](/src/branch/2.5.6)__: Edit `music.php` so that the variable `$root` corresponds with your music folder, relative to the folder with `music*.*`  
+__[v2](/ltguillaume/music-folder-player/src/branch/2.5.6)__: Edit `music.php` so that the variable `$root` corresponds with your music folder, relative to the folder with `music*.*`  
 _Or you could create a symbolic link called `library` to a folder elsewhere ([instructions for Windows](/ltguillaume/music-folder-player/issues/18#issuecomment-860107))_.
 4. __v3+__: Edit the variables in `music.ini` (copied from `music.ini.template`) to your liking  
-__[v2](/src/branch/2.5.6)__: Edit the variables at the top of `music.js` to your liking
+__[v2](/ltguillaume/music-folder-player/src/branch/2.5.6)__: Edit the variables at the top of `music.js` to your liking
 5. Optionally rename `music.htm` to `index.html`
 
 ## Proposed nginx configuration
