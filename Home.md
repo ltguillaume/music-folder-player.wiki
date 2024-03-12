@@ -1,3 +1,6 @@
+## Using Docker
+I created a [preliminary `docker-compose.yml`](/ltguillaume/music-folder-player/src/branch/docker), but it [needs testing and feedback](/ltguillaume/music-folder-player/issues/52).
+
 ## Requirements
 - PHP (tested on PHP v5.6, 7 and 8)
 
@@ -18,9 +21,6 @@ _To be able to download folders as zip files, there's one requirement. In Window
 2. Put the `music*.*` files into the folder `xampp/htdocs` or a subfolder
 3. Create a folder `library` in `xampp/htdocs(/subfolder)` with some music files, or a symlink called `library` to some folder with music files ([instructions for Windows](/ltguillaume/music-folder-player/issues/18#issuecomment-860107))
 4. Navigate to `localhost(/subfolder)/music.htm` in your browser 
-
-## Using Docker
-I created a [preliminary `docker-compose.yml`](/ltguillaume/music-folder-player/src/branch/docker), but it [needs testing and feedback](/ltguillaume/music-folder-player/issues/52).
 
 ## Installation on a server
 _To be able to download folders as zip files, there's one requirement. In Windows, you'll need to put the location of [7-Zip](https://7-zip.org/download.html)'s `7z.exe` in the Windows path environment variable. In Linux, you'll have to install the `zip` package on your server._
