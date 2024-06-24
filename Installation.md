@@ -93,7 +93,7 @@ http {
 					access_log off;
 
 					set $auth "Wanna play some music?";
-					if ($args ~ ^(dl|pl|play)) {
+					if ($args ~ ^(dl$|pl$|play=)) {
 						set $auth off;
 					}
 					auth_basic $auth;
