@@ -3,7 +3,8 @@
 If you want to help translate this project into your language, you can do the following:
 
 1. Download the latest [English language file](https://codeberg.org/ltguillaume/music-folder-player/raw/branch/main/music.lang.en.ini) and rename the file, changing `en` into your 2-letter [language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)
-1. Do the translations and create either an issue or a pull request that includes the new translation file
+1. Translate all the strings (see the pointers below) and test if they are shown properly on your own installation
+1. Create either an issue or a pull request that includes the new translation file
 
 ## Some pointers
 - Double quotes `"` need to be escaped with a backslash: `\"`
