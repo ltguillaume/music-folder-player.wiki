@@ -1,5 +1,5 @@
 ## Using Docker
-I created a [preliminary `docker-compose.yml`](/ltguillaume/music-folder-player/src/branch/docker), but it [needs testing and feedback](/ltguillaume/music-folder-player/issues/52).
+Use `docker-compose.yml` from the [`docker` branch](/ltguillaume/music-folder-player/src/branch/docker). Further instructions can be found there. Please provide feedback in [this issue](/ltguillaume/music-folder-player/issues/52).
 
 ## Requirements
 - PHP (tested on PHP v5.6, 7 and 8)
